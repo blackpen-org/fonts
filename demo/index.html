@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="sk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Písmo, ktoré vidí osobné údaje</title>
+<style>
+  @font-face { font-family: "Zataino Sans SK"; src: url("zataino-sans-sk.woff2") format("woff2"); }
+  @font-face { font-family: "Zataino Sans CZ"; src: url("zataino-sans-cz.woff2") format("woff2"); }
+  @font-palette-values --off { font-family: "Zataino Sans SK", "Zataino Sans CZ"; override-colors: 0 transparent, 1 transparent, 2 transparent; }
+  :root { color-scheme: light dark; --ink: #12100d; --paper: #f8f6f0; --quiet: #fcfbf8; --rule: #ddd6c8; --soft: #5b554a; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #f4efe4; --paper: #15120e; --quiet: #1d1914; --rule: #3a342b; --soft: #b5ad9d; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: clamp(1.5rem, 5vw, 4rem) 1.25rem; }
+  h1 { font-size: clamp(1.7rem, 4.5vw, 2.6rem); line-height: 1.12; letter-spacing: -.02em; margin: 0 0 .6rem; text-wrap: balance; }
+  p { max-width: 42rem; margin: 0 0 1.25rem; color: var(--soft); }
+  fieldset { border: 0; padding: 0; margin: 0 0 .75rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+  legend { position: absolute; clip-path: inset(50%); }
+  label.mode { border: 1px solid var(--rule); padding: .4rem .8rem; cursor: pointer; }
+  label.mode:has(:checked) { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  label.mode:has(:focus-visible), textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  label.mode input { position: absolute; opacity: 0; }
+  textarea { display: block; width: 100%; min-height: 15rem; margin-bottom: 1.25rem; padding: 1.1rem; border: 1px solid var(--rule); background: var(--quiet);
+    color: inherit; font: 1.05rem/1.65 "Zataino Sans SK", sans-serif; resize: vertical; }
+  main:has(#cover:checked) textarea { font-feature-settings: "ss01"; }
+  main:has(#plain:checked) textarea { font-feature-settings: "rlig" 0; font-palette: --off; }
+  textarea#cz { font-family: "Zataino Sans CZ", sans-serif; }
+  @media (prefers-color-scheme: dark) { textarea { font-palette: dark; } }
+  .note { margin-top: 1rem; font-size: .95rem; }
+</style>
+<main>
+  <h1>Toto písmo vidí osobné údaje</h1>
+  <p>Píšte po slovensky hore, po česky dole. Mená, rodné čísla, IBAN, IČO, DIČ, telefóny a e-maily zvýrazní samotné písmo. Stránka nemá žiadny JavaScript a text nikam neposiela.</p>
+  <fieldset>
+    <legend>Zobrazenie</legend>
+    <label class="mode"><input type="radio" name="mode" id="mark" checked> Zvýrazniť</label>
+    <label class="mode"><input type="radio" name="mode" id="cover"> Zakryť</label>
+    <label class="mode"><input type="radio" name="mode" id="plain"> Pôvodný text</label>
+  </fieldset>
+  <textarea spellcheck="false" id="sk" lang="sk" aria-label="Slovenský text">Kúpna zmluva
+
+Predávajúci: Ing. Peter Horváth, r. č. 855312/9992, tel. 0905 123 456
+Kupujúca: Zuzana Kováčová-Malá, narodená 12. 3. 1985, zuzana@priklad.sk
+Cenu uhradí na účet SK31 1200 0000 1987 4263 7541. S Jánom Novákom odovzdá vozidlo BA 123CD.</textarea>
+  <textarea spellcheck="false" id="cz" lang="cs" aria-label="Český text">Kupní smlouva
+
+Prodávající: Ing. Petr Svoboda, r. č. 855312/9992, tel. 777 123 456
+Kupující: Jana Nováková, narozena 12. 3. 1985, jana@priklad.cz
+Cenu uhradí na účet 2000145399/0800. S Janem Dvořákem předá vozidlo 1AB 2345.</textarea>
+  <p class="note"><strong>Toto nie je anonymizácia.</strong> Písmo mení len vzhľad. Pôvodný text ostáva v dokumente a dá sa skopírovať, vyhľadať aj prečítať čítačkou obrazovky. Niektoré údaje písmo nenájde.</p>
+</main>
+</html>

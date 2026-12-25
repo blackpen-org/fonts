@@ -1,0 +1,36 @@
+Zataino Sans, experimental version 0.1
+
+Based on Inter (https://github.com/rsms/inter). The Inter Project Authors did not make or approve this version.
+Outlines: Inter, SIL Open Font License 1.1 (LICENSE-Inter.txt).
+
+Word lists inside the font. We shortened all of them and generated the inflected forms.
+
+Slovak names
+- City of Trenčín, residents by first name and by surname, CC BY 4.0
+  https://egov.trencin.sk/Default.aspx?NavigationState=925:0::plac2171:_144151_5_8
+  https://egov.trencin.sk/Default.aspx?NavigationState=935:0::plac2172:_144152_5_8
+- City of Prešov, residents by first name and by surname, CC BY 4.0
+  https://egov.presov.sk/Default.aspx?NavigationState=925:0::plac2171:_144151_5_8
+  https://egov.presov.sk/Default.aspx?NavigationState=935:0::plac2172:_144152_5_8
+- City of Zvolen, residents by first name and by surname, CC0 1.0
+  https://opendata.zvolen.sk/set/mu-zv--pocet-obcanov-podla-krstnych-mien-2026-11-09/resource/1b28c7b5-f1d5-4a44-b32e-fcf23924c5e5
+  https://opendata.zvolen.sk/set/mu-zv--pocet-obcanov-podla-priezvisk-2026-11-09/resource/391cf19b-7d6e-49eb-990f-57f8f70e9369
+- Štatistický úrad SR, candidates in the 2022 municipal elections, CC BY 4.0
+  https://data.slovensko.sk/datasety/bf5a3381-a0d9-40fd-be3b-33d1792fa5d7
+  https://data.slovensko.sk/datasety/1981a944-ee59-436a-954b-315fc411858b
+
+Czech names
+- Český statistický úřad, candidates in the municipal elections 2010, 2014, 2018 and 2022, CC BY 4.0
+  https://www.volby.cz/opendata/opendata.htm
+
+Towns and streets
+- Register adries, Ministerstvo vnútra SR, CC0 1.0
+  https://data.slovensko.sk
+- RÚIAN, © Český úřad zeměměřický a katastrální, www.cuzk.gov.cz, CC BY 4.0
+  https://vdp.cuzk.gov.cz
+
+We left out names with fewer than 5 bearers and took no name from a document. The list of ordinary words comes from counts of
+lower-case words in our training texts, some of them from Wikipedia. We wrote the words in piifont/plain.py by hand.
+
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/

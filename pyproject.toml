@@ -1,0 +1,13 @@
+[project]
+name = "zataino-sans"
+version = "0.1"
+description = "Slovak and Czech personal data detection compiled into the substitution rules of a font"
+requires-python = ">=3.12"
+dependencies = ["fonttools>=4.60", "brotli>=1.1", "uharfbuzz>=0.50"]
+
+[dependency-groups]
+dev = ["pytest>=8", "lightgbm>=4.7", "numpy>=2.5", "playwright>=1.50", "pillow>=11"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
